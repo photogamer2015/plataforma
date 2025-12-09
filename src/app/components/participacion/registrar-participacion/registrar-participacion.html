@@ -1,0 +1,119 @@
+<div class="container mt-4 mb-5">
+  
+  @if(campania) {
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+      <div>
+        <h2 class="fw-bold text-primary">{{ campania.name }}</h2>
+        <span class="badge bg-secondary">Campaña de Solidaridad</span>
+      </div>
+      <button class="btn btn-outline-secondary" (click)="goBack()">Volver</button>
+    </div>
+  }
+
+  <div class="row g-5">
+    
+    <div class="col-lg-7">
+      <h4 class="mb-3 text-secondary border-bottom pb-2">
+        <i class="bi bi-geo-alt-fill"></i> Puntos de Recolección
+      </h4>
+
+      @if(pRecoleccionAsociados.length === 0){
+        <div class="alert alert-warning">
+          No hay puntos asociados a esta campaña.
+        </div>
+      } @else {
+        <div class="row row-cols-1 g-3">
+          @for(pra of pRecoleccionAsociados; track $index){
+            <div class="col">
+              <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between">
+                    <h5 class="card-title fw-bold text-dark">{{pra.nombreLugar}}</h5>
+                    <span class="badge bg-light text-dark border">{{pra.ciudad}}</span>
+                  </div>
+                  <small class="text-muted d-block mb-2">{{pra.direccion}}</small>
+                  
+                  <div class="d-flex gap-3 small text-secondary">
+                    <span><i class="bi bi-clock"></i> {{pra.horarioAtencion}}</span>
+                    <span><i class="bi bi-telephone"></i> {{pra.telefonoContacto}}</span>
+                  </div>
+
+                  @if(pra.instruccionesAdicionales){
+                    <div class="mt-2 p-2 bg-light rounded small fst-italic">
+                      "{{pra.instruccionesAdicionales}}"
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow border-0 sticky-top" style="top: 20px;">
+        <div class="card-header bg-primary text-white p-3">
+          <h5 class="mb-0 fw-bold">Formulario de Inscripción</h5>
+          <small>Llenar tus datos toma menos de 1 minuto</small>
+        </div>
+        
+        <div class="card-body p-4">
+          
+          <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+            
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-bold">Nombre</label>
+                <input type="text" class="form-control" formControlName="name" placeholder="Tu nombre">
+                @if(registroForm.get('name')?.invalid && registroForm.get('name')?.touched){
+                  <small class="text-danger">Requerido</small>
+                }
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-bold">Apellido</label>
+                <input type="text" class="form-control" formControlName="surname" placeholder="Tu apellido">
+                 @if(registroForm.get('surname')?.invalid && registroForm.get('surname')?.touched){
+                  <small class="text-danger">Requerido</small>
+                }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Correo Electrónico</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" formControlName="email" placeholder="ejemplo@correo.com">
+              </div>
+              @if(registroForm.get('email')?.hasError('email') && registroForm.get('email')?.touched){
+                  <small class="text-danger">Correo inválido</small>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Teléfono / Celular</label>
+              <input type="text" class="form-control" formControlName="phone" placeholder="099...">
+              @if(registroForm.get('phone')?.hasError('pattern')){
+                 <small class="text-danger">Solo números</small>
+              }
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label small fw-bold">Dirección Domiciliaria</label>
+              <textarea class="form-control" rows="2" formControlName="address" placeholder="Calle principal, secundaria..."></textarea>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="registroForm.invalid || isSubmitting">
+                {{ isSubmitting ? 'Registrando...' : 'Confirmar Participación' }}
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

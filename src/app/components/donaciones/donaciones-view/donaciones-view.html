@@ -1,0 +1,21 @@
+<div class="container mt-4" *ngIf="donacion && !loading">
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <h2>{{ campaniaTitulo }}</h2>
+    </div>
+    <div class="card-body">
+      <p><strong>Tipo de Donación:</strong> {{ tipoDonacionNombre | titlecase }}</p>
+      <p><strong>Cantidad:</strong> {{ donacion.cantidad }}</p>
+      <p><strong>Fecha de la donación:</strong> {{ donacion.fechaDonacion | date:'longDate' }}</p>
+      <p><strong>Estado:</strong> {{ donacion.active ? 'Activa' : 'Inactiva' }}</p>
+      
+      <button class="btn btn-secondary mt-3" (click)="volver()">Volver</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center mt-5">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <a class="navbar-brand fw-bold" routerLink="/">
+        <i class="bi bi-box-seam"></i>Mi Plataforma
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="view-campaigns" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{exact:true}">
+                    Inicio
+                </a>
+
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/" routerLinkActive="active">
+                    Quiero Ser Voluntario
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="collections-center" routerLinkActive="active">
+                    Puntos de Recolección
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" routerLink="registrar-participacion" routerLinkActive="active">
+                    Ver Beneficiarios
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+<main class="container py-4 min-vh-100">
+    <router-outlet></router-outlet>
+</main>
+<footer class="bg-dark text-white text-center py-4 mt-auto border-top border-primary border-3">
+    <div class="container">
+
+        <div class="row justify-content-center mb-3">
+            <div class="col-auto">
+                <a routerLink="crud-collections-center" class="link-light text-decoration-none mx-2">Puntos
+                    Recolección</a>
+            </div>
+            <div class="col-auto">
+                <a routerLink="donaciones-crud" class="link-light text-decoration-none mx-2">Donaciones</a>
+            </div>
+            <div class="col-auto">
+                <a routerLink="/" class="link-light text-decoration-none mx-2">Participaciones</a>
+            </div>
+            <div class="col-auto">
+                <a routerLink="/" class="link-light text-decoration-none mx-2">Voluntarios</a>
+            </div>
+        </div>
+
+        <div class="text-white-50 small">
+            &copy; 2025 Todos los derechos reservados.
+        </div>
+    </div>
+</footer>

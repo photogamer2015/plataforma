@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2025-12-03T12:19:00Z",
+  "collections": [
+    {
+      "nombreLugar": "Centro Comunitario Los Olivos",
+      "ciudad": "Ciudad de México",
+      "direccion": "Av. Siempreviva 742, Edificio B",
+      "codigoPostal": "01000",
+      "horarioAtencion": "Lunes a Viernes de 09:00 a 18:00, Sábados de 10:00 a 14:00",
+      "telefonoContacto": "+52 55 1234 5678",
+      "instruccionesAdicionales": "hzhhs",
+      "campaniaId": 2,
+      "estado": true,
+      "id": "15"
+    },
+    {
+      "id": "48df",
+      "nombreLugar": "El ojaler",
+      "ciudad": "Marruecos",
+      "direccion": "Av. Ella y El Neruda",
+      "codigoPostal": "788",
+      "horarioAtencion": "Lunes a Jueves",
+      "telefonoContacto": "55544",
+      "instruccionesAdicionales": "Pregunte",
+      "campaniaId": 1,
+      "estado": true
+    }
+  ],
+  "participaciones": [
+    {
+      "id": 1,
+      "name": "Yandri",
+      "surname": "Guevara",
+      "address": "1207342717",
+      "email": "yandridavi@gmail.com",
+      "phone": "09397412343",
+      "campaniaId": 1
+    }
+  ],
+  "campanias": [
+    {
+      "id": 1,
+      "name": "Campaña Abriga un Corazón",
+      "descripcion": "Recolección de ropa de abrigo para familias de la sierra.",
+      "tipoDonacionPrincipal": "Ropa",
+      "fechaLimite": "2025-08-31",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Sonrisas en Navidad",
+      "descripcion": "Recolección de juguetes para niños de bajos recursos.",
+      "tipoDonacionPrincipal": "Juguetes",
+      "fechaLimite": "2025-12-20",
+      "active": true
+    }
+  ],
+  "donaciones": [
+    {
+      "campaniaId": 1,
+      "tipoDonacionId": 2,
+      "cantidad": 10,
+      "fechaDonacion": "2025-05-10",
+      "active": true,
+      "id": "1"
+    },
+    {
+      "id": "1b4d",
+      "campaniaId": 1,
+      "tipoDonacionId": 4,
+      "cantidad": 55,
+      "fechaDonacion": "2025-07-16",
+      "active": true
+    },
+    {
+      "campaniaId": "1",
+      "tipoDonacionId": "5",
+      "cantidad": 500,
+      "fechaDonacion": "2025-09-18",
+      "active": true,
+      "id": "1a8d"
+    },
+    {
+      "campaniaId": "1",
+      "tipoDonacionId": "5",
+      "cantidad": 60,
+      "fechaDonacion": "2025-11-20",
+      "active": true,
+      "id": "1402"
+    },
+    {
+      "id": "e014",
+      "campaniaId": "1",
+      "tipoDonacionId": "3",
+      "cantidad": 555,
+      "fechaDonacion": "2025-10-30",
+      "active": true
+    },
+    {
+      "id": "2bed",
+      "campaniaId": "1",
+      "tipoDonacionId": "3",
+      "cantidad": 245,
+      "fechaDonacion": "2025-12-02",
+      "active": true
+    },
+    {
+      "campaniaId": 1,
+      "tipoDonacionId": 3,
+      "cantidad": "50",
+      "fechaDonacion": "2025-12-01",
+      "active": true,
+      "id": "fc2d"
+    },
+    {
+      "campaniaId": 1,
+      "tipoDonacionId": 1,
+      "cantidad": "55",
+      "fechaDonacion": "2025-12-01",
+      "active": false,
+      "id": "2905"
+    },
+    {
+      "id": "5bcd",
+      "campaniaId": 3,
+      "tipoDonacionId": 5,
+      "cantidad": "5",
+      "fechaDonacion": "2025-12-02",
+      "active": true
+    }
+  ],
+  "tipoDonacion": [
+    {
+      "id": "1",
+      "nombre": "ropa",
+      "active": true
+    },
+    {
+      "id": "2",
+      "nombre": "alimentos",
+      "active": true
+    },
+    {
+      "id": "3",
+      "nombre": "dinero",
+      "active": true
+    },
+    {
+      "id": "4",
+      "nombre": "juguetes",
+      "active": true
+    },
+    {
+      "id": "5",
+      "nombre": "medicinas",
+      "active": true
+    }
+  ]
+}

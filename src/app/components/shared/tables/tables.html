@@ -1,0 +1,39 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>{{title}}</h1>
+    <button class="btn btn-success" (click)="onNew.emit()">Nuevo Punto</button>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped table-hover table bordered">
+        <thead class="table-dark">
+            <tr>
+                @for(col of columns; track $index){
+                    <th>{{col.header}}</th>
+                }
+                <th class="texte-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(row of data; track $index){
+                <tr>
+                    @for(col of columns; track $index){
+                        <td>
+                            {{getCellValue(row, col)}}
+                        </td>
+                    }
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-info me-1" (click)="onView.emit(row)">Ver</button>
+                        <button class="btn btn-sm btn-warming me-1" (click)="onEdit.emit(row)">Editar</button>
+                        <button class="btn btn-sm btn-danger" (click)="onDelete.emit(row)">Eliminar</button>
+                    </td>
+                </tr>
+            }
+            @if(data.length===0){
+                <tr>
+                    <td [attr.colspan]="columns.length +1" class="text-center p-3">
+                        No hay registros por mostrar
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

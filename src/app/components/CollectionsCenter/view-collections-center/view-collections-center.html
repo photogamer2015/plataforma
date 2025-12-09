@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  @if(pRecoleccion){
+    <div class="card">
+      <div class="card-header bg-info text-white">
+        <h2>{{pRecoleccion.nombreLugar}}</h2>
+      </div>
+      <div class="card-body">
+        <p><strong>Ciudad: </strong>{{pRecoleccion.ciudad}}</p>
+        <p><strong>Dirección: </strong>{{pRecoleccion.direccion}}</p>
+        <p><strong>Horarios: </strong>{{pRecoleccion.horarioAtencion}}</p>
+        <p><strong>Instrucciones: </strong>{{pRecoleccion.instruccionesAdicionales}}</p>
+      </div>
+    </div>
+  }
+</div>

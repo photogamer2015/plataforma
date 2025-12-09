@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Puntos de recolección</h3>
+
+  <div class="mb-4">
+    <div class="input-group">
+      <span class="input-group-text bg-white border-end-0">
+        <i class="bi bi-search"></i>
+      </span>
+      <input 
+        type="text" 
+        class="form-control border-start-0 ps-0" 
+        placeholder="Buscar una campaña..." 
+        #busq 
+        (keyup)="search(busq)"
+      >
+    </div>
+  </div>
+
+  @if(pRecolecion.length === 0){
+    <div class="alert alert-warning text-center" role="alert">
+      No hay puntos de recolección disponibles que coincidan con tu búsqueda.
+    </div>
+  } @else {
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      
+      @for(pr of pRecolecion; track $index){
+        <div class="col">
+          <div class="card h-100 shadow-sm card-hover border-0">
+            
+            <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center mt-2">
+              <span class="badge rounded-pill" 
+                    [class.bg-success]="pr.estado" 
+                    [class.bg-danger]="!pr.estado">
+                {{ pr.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+              <small class="text-muted">ID:{{pr.id}}</small>
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold mb-1">{{pr.nombreLugar}}</h5>
+              <p class="card-subtitle text-muted mb-3">
+                <i class="bi bi-geo-alt-fill"></i> {{pr.ciudad}}
+              </p>
+
+              <ul class="list-unstyled mb-3 small text-secondary">
+                <li class="mb-1"><strong>Dirección:</strong> {{pr.direccion}} (CP: {{pr.codigoPostal}})</li>
+                <li class="mb-1"><strong>Horario:</strong> {{pr.horarioAtencion}}</li>
+                <li class="mb-1"><strong>Tel:</strong> {{pr.telefonoContacto}}</li>
+                @if(pr.instruccionesAdicionales){
+                  <li class="mt-2 fst-italic"><strong>Instrucciones: </strong>{{pr.instruccionesAdicionales}}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="card-footer bg-light border-0">
+              <small class="text-muted">Campaña:</small>
+              <div class="fw-semibold text-dark">{{getCampaignsName(pr.campaniaId)}}</div>
+            </div>
+
+          </div>
+        </div>
+      }
+
+    </div>
+  }
+</div>

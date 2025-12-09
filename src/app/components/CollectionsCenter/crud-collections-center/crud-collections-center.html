@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <app-tables
+    [title]="'Gestión de Puntos de Recolección'"
+    [data]="pRecolecion"
+    [columns]="tableColumns"
+    (onNew)="openNew()"
+    (onView)="view($event.id)"
+    (onEdit)="openEdit($event)"
+    (onDelete)="delete($event)"
+    >
+    </app-tables>
+</div>
+
+<div class="modal fade" tabindex="-1" id="pRecollecion" #collectionsCentersModal>
+    <div class="modal-dialog modal-l">
+        <div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">
+            {{isEditing ? 'Editar Punto': 'Nuevo Punto de Recolección'}}
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+    </div>
+    <div class="modal-body">
+        <app-forms
+            [fields]="traerCollecciones"
+            [data]="pRCopia"
+            [btnText]="isEditing ? 'Actualizar' : 'Guardar'"
+            (forSubmit)="saveCollectionsCenter($event)"
+            (formCancel)="closeModal()"
+            >
+        </app-forms>
+    </div>
+    </div>
+    </div>
+</div>
